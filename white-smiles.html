@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%F0%9F%A6%B7%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -63,10 +63,11 @@ button{font:inherit}
 .head{position:sticky;top:0;z-index:70;background:rgba(251,252,252,.82);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s,background .3s}
 .head.stuck{border-bottom-color:var(--line);box-shadow:0 10px 30px -22px rgba(7,40,46,.5)}
 .head-in{display:flex;align-items:center;gap:18px;min-height:76px}
-.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:11px;flex:0 1 auto;min-width:0}
 .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,var(--teal),var(--deep2));color:#fff;box-shadow:0 10px 24px -12px rgba(14,124,134,.9)}
 .logo svg{width:26px;height:26px}
-.brand-t strong{display:block;font-size:17.5px;font-weight:800;line-height:1.35}
+.brand-t{min-width:0;overflow:hidden}
+.brand-t strong{display:block;font-size:17.5px;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-t small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
 .nav{display:flex;align-items:center;gap:22px;margin-inline-start:auto;font-size:15px;font-weight:500}
 .nav a{color:#3D5157;position:relative;padding:4px 0;transition:color .2s}
@@ -129,6 +130,8 @@ button{font:inherit}
 .qok.show{display:block;animation:pop .35s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
+@media (max-width:420px){.hide-xs{display:none}}
+
 /* ---------- feature strip ---------- */
 .strip{position:relative;background:#fff;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -1px 0 rgba(0,0,0,.04)}
 .strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
@@ -141,6 +144,7 @@ button{font:inherit}
 
 /* ---------- sections ---------- */
 section{position:relative}
+section[id]{scroll-margin-top:92px}
 .sec{padding:82px 0}
 .sec.alt{background:#fff;border-block:1px solid var(--line)}
 .sec-head{max-width:640px;margin:0 0 38px}
@@ -341,6 +345,8 @@ footer{background:#04191E;color:#9FB6B4;padding:46px 0 110px;font-size:14px}
   .f-top{grid-template-columns:1fr 1fr}
 }
 @media (max-width:860px){
+  .fab{display:none}
+  footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   .nav{display:none}
   .head-cta .btn-wa{display:none}
   .burger{display:flex;order:-1}
@@ -355,6 +361,14 @@ footer{background:#04191E;color:#9FB6B4;padding:46px 0 110px;font-size:14px}
 }
 @media (max-width:640px){
   .sec{padding:60px 0}
+  .hero{padding-top:24px}
+  .hero-grid{padding-bottom:28px}
+  .hero .lede{font-size:15.5px;margin-bottom:18px;max-width:100%}
+  .hero-cta{margin-bottom:18px;gap:10px}
+  .hero-cta .btn{padding:12px 20px;font-size:14.5px}
+  .chips{gap:7px}
+  .chips li{font-size:11.8px;padding:6px 10px}
+  .eyebrow{margin-bottom:14px;font-size:12.5px;padding:6px 13px}
   .preview{font-size:12px;padding:8px 38px 8px 12px}
   .hero{padding-top:40px}
   .hero .lede{font-size:16px}
@@ -368,8 +382,50 @@ footer{background:#04191E;color:#9FB6B4;padding:46px 0 110px;font-size:14px}
   .fab{bottom:78px;width:50px;height:50px}
   .fab svg{width:24px;height:24px}
 }
+
+
+/* ---------- language ---------- */
+.lang{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:38px;padding:0 12px;border-radius:999px;border:1.5px solid #CFE6E3;background:#fff;color:var(--teal-d);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.lang:hover{background:var(--mint-s);border-color:var(--teal);transform:translateY(-1px)}
+html[lang="en"] body{font-family:"Inter","Tajawal",system-ui,sans-serif}
+html[lang="en"] .brand-t strong,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:-.02em}
+html[lang="en"] .hero h1{font-size:clamp(32px,4.6vw,56px)}
+html[lang="en"] .hours b:after{content:"Today"}
+html[lang="en"] .more svg{transform:scaleX(-1)}
+html[lang="en"] .scard:hover .more svg{transform:scaleX(-1) translateX(4px)}
+html[lang="en"] .hero-cta .btn svg{transform:scaleX(-1)}
+
+@media (max-width:860px){.lang{margin-inline-start:auto}}
+@media (max-width:520px){
+  .head-cta{display:none}
+  .head-in{gap:10px}
+  .brand-t strong{font-size:15.5px}
+  .brand-t small{font-size:11.5px}
+}
+@media (max-width:400px){.brand-t small{display:none}.brand-t strong{font-size:14px}.lang{min-width:36px;height:34px;padding:0 8px;font-size:12px}.head-in{gap:8px}.hero{padding-top:18px}.chips li{padding:5px 9px;font-size:11.5px}}
 </style>
-<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+<noscript><style>.rv{opacity:1;transform:none}
+
+/* ---------- language ---------- */
+.lang{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:38px;padding:0 12px;border-radius:999px;border:1.5px solid #CFE6E3;background:#fff;color:var(--teal-d);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.lang:hover{background:var(--mint-s);border-color:var(--teal);transform:translateY(-1px)}
+html[lang="en"] body{font-family:"Inter","Tajawal",system-ui,sans-serif}
+html[lang="en"] .brand-t strong,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:-.02em}
+html[lang="en"] .hero h1{font-size:clamp(32px,4.6vw,56px)}
+html[lang="en"] .hours b:after{content:"Today"}
+html[lang="en"] .more svg{transform:scaleX(-1)}
+html[lang="en"] .scard:hover .more svg{transform:scaleX(-1) translateX(4px)}
+html[lang="en"] .hero-cta .btn svg{transform:scaleX(-1)}
+
+@media (max-width:860px){.lang{margin-inline-start:auto}}
+@media (max-width:520px){
+  .head-cta{display:none}
+  .head-in{gap:10px}
+  .brand-t strong{font-size:15.5px}
+  .brand-t small{font-size:11.5px}
+}
+@media (max-width:400px){.brand-t small{display:none}.brand-t strong{font-size:14px}.lang{min-width:36px;height:34px;padding:0 8px;font-size:12px}.head-in{gap:8px}.hero{padding-top:18px}.chips li{padding:5px 9px;font-size:11.5px}}
+</style></noscript>
 </head>
 <body id="top">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -396,6 +452,7 @@ footer{background:#04191E;color:#9FB6B4;padding:46px 0 110px;font-size:14px}
       <a href="#visit">الموقع</a>
       <a href="#faq">أسئلة شائعة</a>
     </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="التبديل للإنجليزية">EN</button>
     <div class="head-cta">
       <a class="btn btn-wa sm" href="https://wa.me/?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%88%D8%A7%D9%8A%D8%AA%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%B2.%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9%3A%20...%20%D9%88%D8%A7%D9%84%D9%8A%D9%88%D9%85%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%8A%D9%86%D8%A7%D8%B3%D8%A8%D9%86%D9%8A%3A%20..." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.2-.2-.2-.4-.2h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2s.9 2.5 1 2.7c.1.2 1.6 2.6 4 3.5 1.5.6 2.1.6 2.8.5.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1-.1-.2-.2-.2-.4-.3Z"/></svg>
@@ -426,8 +483,8 @@ footer{background:#04191E;color:#9FB6B4;padding:46px 0 110px;font-size:14px}
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow"><span class="dot"></span> مركز أسنان · العريش، شمال سيناء</p>
-      <h1>مركز <em>وايت سمايلز</em></h1>
-      <p class="lede">طب وتجميل الأسنان في العريش. الخدمات والمواعيد والموقع في صفحة واحدة، وحجز موعد في أقل من دقيقة من موبايلك، من غير مكالمات ولا انتظار.</p>
+      <h1 data-en-html="White Smiles <em>Dental Center</em>">مركز <em>وايت سمايلز</em></h1>
+      <p class="lede">طب وتجميل الأسنان في العريش. الخدمات والمواعيد والموقع في صفحة واحدة، وحجز موعد في أقل من دقيقة من موبايلك<span class="hide-xs">، من غير مكالمات ولا انتظار</span>.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#booking">
           احجز موعد دلوقتي
@@ -605,7 +662,6 @@ footer{background:#04191E;color:#9FB6B4;padding:46px 0 110px;font-size:14px}
                 <circle cx="84" cy="196" r="5"/><circle cx="136" cy="204" r="4"/><circle cx="284" cy="198" r="5"/>
               </g>
               <rect x="216" y="150" width="40" height="10" rx="5" fill="#0A2A31"/>
-              <text x="200" y="272" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="13" fill="#7FA6A6">شكل توضيحي</text>
             </svg>
           </div>
           <div class="ba-layer ba-after" id="baAfter">
@@ -627,7 +683,6 @@ footer{background:#04191E;color:#9FB6B4;padding:46px 0 110px;font-size:14px}
                 <path d="M330 70v18M321 79h18"/>
                 <path d="M64 60v12M58 66h12"/>
               </g>
-              <text x="200" y="272" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="13" fill="#9ED6CF">شكل توضيحي</text>
             </svg>
           </div>
           <span class="ba-tag before">قبل</span>
@@ -896,9 +951,6 @@ footer{background:#04191E;color:#9FB6B4;padding:46px 0 110px;font-size:14px}
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%88%D8%A7%D9%8A%D8%AA%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%B2.%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9%3A%20...%20%D9%88%D8%A7%D9%84%D9%8A%D9%88%D9%85%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%8A%D9%86%D8%A7%D8%B3%D8%A8%D9%86%D9%8A%3A%20..." target="_blank" rel="noopener" aria-label="واتساب المركز">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.2-.2-.2-.4-.2h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2s.9 2.5 1 2.7c.1.2 1.6 2.6 4 3.5 1.5.6 2.1.6 2.8.5.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1-.1-.2-.2-.2-.4-.3Z"/></svg>
-</a>
 
 <div class="mobilebar">
   <a href="#booking" class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>احجز</a>
@@ -1051,6 +1103,100 @@ footer{background:#04191E;color:#9FB6B4;padding:46px 0 110px;font-size:14px}
 
   /* year */
   $('#yr').textContent = new Date().getFullYear();
+})();
+</script>
+
+
+<script>
+window.__I18N__ = {"dict": {"تخطَّ إلى المحتوى": "Skip to content", "معاينة تجريبية من إعداد": "Sample preview prepared by", "محمد عصام": "Mohamed Esam", "· أي نص بين [أقواس] بيتغيّر ببيانات المركز الحقيقية": "· anything in [brackets] is replaced with the clinic's real details", "مركز وايت سمايلز": "White Smiles Dental Center", "كريستال لطب الفم والأسنان": "White Smiles Dental Center", "د. الماسة لطب الفم والأسنان": "White Smiles Dental Center", "طب وتجميل الأسنان · العريش": "Cosmetic & general dentistry · Arish", "الخدمات": "Services", "قبل وبعد": "Before & after", "الحجز": "Booking", "الموقع": "Location", "أسئلة شائعة": "FAQ", "واتساب": "WhatsApp", "احجز موعد": "Book now", "من داخل المركز": "Inside the clinic", "الموقع والمواعيد": "Location & hours", "احجز موعد دلوقتي": "Book an appointment", "مركز أسنان · العريش، شمال سيناء": "Dental clinic · Arish, North Sinai", "عيادة أسنان · العريش، شمال سيناء": "Dental clinic · Arish, North Sinai", "طب وتجميل الأسنان في العريش. الخدمات والمواعيد والموقع في صفحة واحدة، وحجز موعد في أقل من دقيقة من موبايلك": "General and cosmetic dentistry in Arish. Services, hours and directions on one page, with booking that takes under a minute on your phone", "، من غير مكالمات ولا انتظار": ", no phone calls and no waiting", "اتكلم على واتساب": "Chat on WhatsApp", "حجز أونلاين ٢٤ ساعة": "Online booking 24/7", "من غير تسجيل ولا تطبيق": "No sign-up, no app", "بيفتح على أي موبايل": "Works on any phone", "احجز في أقل من دقيقة": "Book in under a minute", "اكتب اسمك ورقمك، والمركز يكلمك يأكد الميعاد.": "Leave your name and number, and the clinic calls you back to confirm.", "الاسم": "Name", "رقم الموبايل": "Mobile number", "الخدمة": "Service", "تقويم الأسنان": "Orthodontics", "زراعة الأسنان": "Dental implants", "حشو وعلاج عصب": "Fillings & root canals", "تنظيف وتبييض": "Cleaning & whitening", "تركيبات وفينير": "Crowns & veneers", "أسنان الأطفال": "Children's dentistry", "علاج اللثة": "Gum treatment", "جراحة الفم": "Oral surgery", "استشارة / كشف": "Consultation / check-up", "ابعت طلب الحجز": "Send booking request", "تمام يا": "All set,", "فندم": "", "، طلبك جاهز. في الصفحة النهائية الطلب بيوصل للمركز على واتساب على طول، والمركز بيأكدلك الميعاد على نفس الرقم.": ": your request is ready. On the live page it goes straight to the clinic on WhatsApp, and they confirm on the same number.", "نموذج معاينة · مفيش بيانات بتتبعت لحد": "Sample form · nothing is sent anywhere", "حجز ٢٤ ساعة": "Booking 24/7", "احجز في أي وقت، من غير مكالمات": "Book any time, without calling", "واتساب مباشر": "Direct WhatsApp", "زرار واحد يفتح محادثة المركز": "One tap opens a chat with the clinic", "عنوان ومواعيد": "Address & hours", "واضحين، وفي زرار يفتح الخريطة": "Clear, with a button that opens the map", "مصمّم للموبايل": "Built for mobile", "سريع، وبيفتح على أي شاشة": "Fast, and fits any screen", "كل اللي المريض بيدور عليه، في مكان واحد": "Everything a patient looks for, in one place", "خدمات المركز ظاهرة بالتفصيل، وكل خدمة ليها زرار حجز. المريض مش محتاج يسأل على الواتساب عشان يعرف إيه المتاح.": "Each service is explained, with its own booking button. Nobody has to message first to find out what is available.", "خطة تقويم واضحة من أول زيارة، ومتابعة دورية لحد آخر مرحلة.": "A clear orthodontic plan from the first visit, with regular follow-ups through the last stage.", "احجز كشف": "Book a check-up", "شرح كامل للخطوات والمدة والتكلفة قبل ما تبدأ، من غير مفاجآت.": "The steps, the timeline and the cost explained before anything starts. No surprises.", "احجز استشارة": "Book a consultation", "حشو تجميلي بلون السن، وعلاج عصب بخطوات مريحة.": "Tooth-coloured fillings, and root canal treatment done in comfortable stages.", "إزالة الجير وتلميع، وجلسة تبييض بشرح واضح للنتيجة المتوقعة.": "Scale and polish, plus a whitening session with a clear idea of the result to expect.", "احجز جلسة": "Book a session", "تركيبات ثابتة ومتحركة، وفينير لتجميل شكل الأسنان الأمامية.": "Fixed and removable crowns, and veneers for the front teeth.", "تعامل هادي مع الأطفال، ومواعيد بعد المدرسة تناسب الأهل.": "A calm approach for children, with after-school appointments that suit parents.", "علاج التهابات اللثة ونزيفها، ومتابعة للحالة بعد الجلسات.": "Treatment for inflamed and bleeding gums, with follow-up after each session.", "خلع ضرس العقل والحالات الجراحية، بخطة علاج وتخدير منظم.": "Wisdom tooth removal and surgical cases, with a planned course of treatment and anaesthesia.", "الخدمات اللي فوق أمثلة على اللي بتعرضه الصفحة. في النسخة النهائية بنحط خدمات المركز الحقيقية وشرح لكل واحدة.": "The services above are examples of what this page can show. The live version carries the clinic's own services, each with its own description.", "طريقة الحجز": "How booking works", "٣ خطوات، وأقل من دقيقة": "Three steps, under a minute", "مفيش تسجيل ولا تطبيق. المريض بيدخل، يكتب اسمه، ويستنى مكالمة التأكيد.": "No sign-up and no app. The patient opens the page, leaves a name, and waits for the confirmation call.", "١": "1", "٢": "2", "٣": "3", "اختار الخدمة": "Pick a service", "المريض بيشوف الخدمات والأسعار المبدئية ويختار اللي محتاجه.": "They read through the services and pick the one they need.", "اكتب اسمه ورقمه": "Leave a name and number", "الاسم ورقم الموبايل واليوم اللي يناسبه. خلاص.": "Name, mobile number and a preferred day. That is all.", "المركز يأكد الميعاد": "The clinic confirms", "الطلب بيوصل للمركز على واتساب، والمركز بيرد ويأكد الميعاد.": "The request reaches the clinic on WhatsApp, and they reply to confirm the time.", "خلي المريض يشوف الفرق بنفسه": "Let patients see the difference", "مقارنة تفاعلية بين حالة قبل وحالة بعد. في النسخة النهائية بنحط صور حالات حقيقية من المركز بموافقة أصحابها.": "A drag-to-compare view of a before and an after. The live version carries real case photos from the clinic, with the patient's consent.", "شكل توضيحي": "Illustration", "قبل": "Before", "بعد": "After", "اسحب المؤشر يمين وشمال. الصور الحقيقية بتتحط هنا في النسخة النهائية.": "Drag the handle to compare. Real photos go here on the live page.", "ليه القسم ده مهم؟": "Why this section matters", "المريض بياخد قرار على أساس اللي شايفه. لما يشوف نتيجة حقيقية، بيسأل عن الميعاد بدل ما يسأل عن السعر.": "Patients decide with their eyes. Once they see a real result, they ask about an appointment instead of asking about the price.", "صور حالات بموافقة أصحابها، من غير أي تعديل مضلل": "Case photos with the patient's consent, never misleadingly edited", "كل حالة معاها الخدمة اللي اتعملت والمدة": "Every case labelled with the treatment and how long it took", "بيشتغل على الموبايل بالسحب، من غير تطبيق": "Works on a phone by dragging, with no app to install", "المريض يشوف المكان قبل ما يجي": "Patients see the place before they arrive", "صور الاستقبال وغرفة الكشف والأجهزة. المكان النضيف بيدي ثقة من أول ثانية.": "Reception, the treatment room and the equipment. A clean space earns trust in the first second.", "[صورة الاستقبال]": "[Reception photo]", "[غرفة الكشف]": "[Treatment room]", "[الأجهزة]": "[Equipment]", "[الفريق]": "[The team]", "[المدخل واللافتة]": "[Entrance and sign]", "احجز موعدك في أقل من دقيقة": "Book your appointment in under a minute", "اكتب بياناتك والمركز يكلمك يأكد الميعاد. الفورم ده معاينة، في النسخة النهائية الطلب بيوصل المركز على واتساب على طول.": "Leave your details and the clinic calls to confirm. This form is a preview; on the live page the request goes straight to the clinic on WhatsApp.", "طلب حجز موعد": "Appointment request", "كل الحقول اللي عليها * مطلوبة. مفيش تسجيل ولا حساب.": "Fields marked * are required. No account, no sign-up.", "الاسم *": "Name *", "رقم الموبايل *": "Mobile number *", "اليوم اللي يناسبك": "Preferred day", "الوقت المفضل": "Preferred time", "صباحًا (١٠ لـ ١)": "Morning (10 to 1)", "بعد الظهر (٢ لـ ٥)": "Afternoon (2 to 5)", "مسائي (٦ لـ ٩)": "Evening (6 to 9)", "أي وقت": "Any time", "ملاحظة (اختياري)": "Note (optional)", "ده نموذج معاينة، مفيش بيانات بتتبعت لحد. في النسخة النهائية الطلب بيروح واتساب المركز بالاسم والخدمة والوقت.": "This is a sample form, nothing is sent anywhere. On the live page the request goes to the clinic on WhatsApp with the name, service and time.", "تمام، طلبك جاهز يا": "All set,", "في الصفحة النهائية الطلب بيوصل للمركز على واتساب على طول، والمركز بيأكدلك الميعاد على نفس الرقم في أسرع وقت.": "On the live page the request goes straight to the clinic on WhatsApp, and they confirm on the same number as soon as they can.", "ليه تحجز من هنا؟": "Why book here?", "مفيش انتظار على التليفون ولا رسايل متروكة": "No waiting on hold, and no messages left unanswered", "المريض بيختار اليوم والوقت اللي يناسبه": "The patient picks the day and time that suit them", "الطلب بيوصل للمركز بالاسم والخدمة والوقت": "The request arrives with the name, service and time", "بيانات المريض بتوصل للمركز بس": "The patient's details go to the clinic only", "الموبايل": "Mobile", "[رقم الموبايل]": "[Mobile number]", "الأرضي": "Landline", "[رقم التليفون]": "[Landline number]", "العنوان": "Address", "[العنوان بالتفصيل]": "[Full address]", "المواعيد": "Hours", "[مواعيد العمل]": "[Opening hours]", "اسأل على واتساب": "Ask on WhatsApp", "توصلنا بسهولة": "Easy to find", "العنوان والمواعيد في مكان واضح، وزرار واحد يفتح الخريطة على موبايل المريض.": "Address and hours in plain sight, and one button that opens the map on the patient's phone.", "مركز وايت سمايلز · العريش": "White Smiles Dental Center · Arish", "كريستال لطب الفم والأسنان · العريش": "White Smiles Dental Center · Arish", "د. الماسة لطب الفم والأسنان · العريش": "White Smiles Dental Center · Arish", "افتح على خرائط جوجل": "Open in Google Maps", "[العنوان بالتفصيل: الشارع، العلامة اللي جنب المركز، والمنطقة]": "[Full address: the street, the landmark next door, and the area]", "مواعيد العمل": "Opening hours", "السبت": "Saturday", "الأحد": "Sunday", "الاثنين": "Monday", "الثلاثاء": "Tuesday", "الأربعاء": "Wednesday", "الخميس": "Thursday", "الجمعة": "Friday", "[من … لـ …]": "[From … to …]", "[مفتوح / مغلق]": "[Open / Closed]", "واتساب المركز": "Clinic WhatsApp", "أسئلة المريض قبل أول زيارة": "Questions before a first visit", "الأسئلة اللي بتتكرر على التليفون كل يوم، متجاوب عليها هنا قبل ما حد يسأل.": "The questions that come up on the phone every day, answered before anyone has to ask.", "الحجز أونلاين بيأكد الميعاد على طول؟": "Does booking online confirm the appointment?", "الطلب بيوصل للمركز على واتساب، والمركز بيرد ويأكد الميعاد على نفس الرقم. لو الوقت اللي اخترته مش متاح، المركز بيقترح أقرب ميعاد بديل.": "The request reaches the clinic on WhatsApp and they reply to confirm on the same number. If the time you picked is taken, they offer the nearest alternative.", "الكشف بكام، والعلاج بيتحدد إزاي؟": "What does a check-up cost, and how is treatment priced?", "[سعر الكشف وطريقة تسعير العلاج]. في النسخة النهائية بنكتب سعر الكشف بوضوح، وقبل أي علاج بيوصلك شرح مكتوب بالخطوات والتكلفة.": "[The check-up fee and how treatment is priced]. The live page states the fee clearly, and every treatment comes with the steps and cost in writing before it starts.", "بتقبلوا تأمين أو كارت؟": "Do you accept insurance or cards?", "[جهات التأمين المتعاقد معاها + طرق الدفع: كاش / فيزا / محفظة]. بنكتبها هنا عشان المريض ميسألش على التليفون.": "[Insurance providers, and how to pay: cash, card or wallet]. Listed here so nobody has to call and ask.", "في مواعيد بعد المدرسة أو في الويك إند؟": "Are there after-school or weekend appointments?", "[المواعيد المسائية وأيام الويك إند]. قسم المواعيد فوق بيظهر كل يوم بشغله، وبيفضل محدّث على طول.": "[Evening hours and weekend days]. The hours section above shows each day and stays up to date.", "أنا خايف من الألم، بتعملوا إيه؟": "I am nervous about pain. What do you do?", "[طريقة المركز في التخدير والتعامل مع القلق]. اكتب في الملاحظة إنك قلقان من الألم، والمركز يعرف قبل الميعاد.": "[How the clinic handles anaesthesia and anxious patients]. Mention it in the note, and the clinic knows before you arrive.", "عندي حالة طارئة، أعمل إيه؟": "I have an emergency. What do I do?", "[رقم الطوارئ وساعات الاستقبال للحالات المستعجلة]. بنحطه فوق في الصفحة بشكل بارز، عشان المريض ميدورش عليه.": "[The emergency number and walk-in hours]. It sits at the top of the page, so nobody has to search for it.", "تقييمات": "Reviews", "كلام المرضى، في مكان واحد": "What patients say, in one place", "المساحة دي بتتحط فيها تقييمات حقيقية من جوجل وفيسبوك، بالنص والاسم. مفيش أي تقييم مكتوب من عندنا.": "Real reviews from Google and Facebook go here, with the text and the name. Nothing on this page is written by us.", "[نص تقييم حقيقي من جوجل أو فيسبوك]": "[Real review text from Google or Facebook]", "[اسم المريض]": "[Patient name]", "ابتسامتك مش مستنية": "Your smile will not wait", "احجز ميعادك دلوقتي، واختار اليوم والوقت اللي يناسبك. المركز هيكلمك يأكد.": "Book now and pick the day and time that suit you. The clinic calls to confirm.", "طب وتجميل الأسنان · العريش، شمال سيناء. صفحة تعريفية فيها الخدمات والمواعيد والحجز.": "Cosmetic and general dentistry · Arish, North Sinai. An introduction to the clinic, with services, hours and booking.", "روابط": "Links", "حجز موعد": "Book an appointment", "تواصل": "Contact", "الخريطة": "Map", "مركز وايت سمايلز · كل الحقوق محفوظة": "White Smiles Dental Center · All rights reserved", "كريستال لطب الفم والأسنان · كل الحقوق محفوظة": "White Smiles Dental Center · All rights reserved", "د. الماسة لطب الفم والأسنان · كل الحقوق محفوظة": "White Smiles Dental Center · All rights reserved", "صفحة معاينة من إعداد": "Sample page prepared by", "احجز": "Book"}, "attr": {"@aria-label:إخفاء شريط المعاينة": "Dismiss the preview bar", "@aria-label:اسحب للمقارنة بين قبل وبعد": "Drag to compare before and after", "@aria-label:التنقل": "Navigation", "@aria-label:القائمة": "Menu", "@aria-label:الوقت المفضل": "Preferred time", "@aria-label:حجز سريع": "Quick booking", "@aria-label:شكل توضيحي لحالة أسنان بعد العلاج": "Illustration of teeth after treatment", "@aria-label:شكل توضيحي لحالة أسنان قبل العلاج": "Illustration of teeth before treatment", "@aria-label:مركز وايت سمايلز": "White Smiles Dental Center", "@aria-label:كريستال لطب الفم والأسنان": "White Smiles Dental Center", "@aria-label:د. الماسة لطب الفم والأسنان": "White Smiles Dental Center", "@aria-label:واتساب المركز": "Clinic WhatsApp", "@placeholder:أي حاجة تحب تقولها للمركز قبل الميعاد": "Anything you would like the clinic to know before the visit", "@placeholder:اسمك": "Your name", "@placeholder:اسمك بالكامل": "Your full name"}, "brand": "White Smiles Dental Center", "title": "White Smiles Dental Center | Dentistry in Arish", "desc": "White Smiles Dental Center in Arish: services, hours, location, and online booking in under a minute."};
+(function(){
+  var P = window.__I18N__, D = P.dict, A = P.attr;
+  var rev = {}, arev = {};
+  for (var k in D) { rev[D[k]] = k; }
+  for (var k2 in A) { arev[A[k2]] = k2; }
+  var KEY = 'clinic-lang';
+  var html = document.documentElement;
+  var h1 = document.querySelector('.hero h1');
+  var h1ar = h1 ? h1.innerHTML : '';
+  var h1en = h1 ? h1.getAttribute('data-en-html') : '';
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var ogTitle = document.querySelector('meta[property="og:title"]');
+  var ogDesc = document.querySelector('meta[property="og:description"]');
+  var titleAr = document.title;
+  var descAr = metaDesc ? metaDesc.getAttribute('content') : '';
+  var ogTAr = ogTitle ? ogTitle.getAttribute('content') : '';
+  var ogDAr = ogDesc ? ogDesc.getAttribute('content') : '';
+  var btn = document.getElementById('langBtn');
+  var lang = 'ar';
+
+  function walkText(toEn) {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) {
+      var raw = n.nodeValue;
+      if (!raw || !raw.trim()) continue;
+      if (h1 && h1.contains(n.parentNode)) continue;
+      if (n.__ar === undefined) n.__ar = raw;
+      var key = n.__ar.trim();
+      if (toEn) {
+        if (D[key] === undefined) continue;
+        n.nodeValue = raw.replace(key, D[key]);
+      } else {
+        n.nodeValue = n.__ar;
+      }
+    }
+  }
+
+  function swapAttrs(toEn) {
+    var attrs = ['placeholder', 'aria-label', 'alt', 'title'];
+    document.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(function (el) {
+      attrs.forEach(function (a) {
+        var v = el.getAttribute(a);
+        if (v === null) return;
+        var key = '@' + a + ':' + v;
+        if (toEn && A[key] !== undefined) {
+          if (!el.hasAttribute('data-ar-' + a)) el.setAttribute('data-ar-' + a, v);
+          el.setAttribute(a, A[key]);
+        } else if (!toEn && el.hasAttribute('data-ar-' + a)) {
+          el.setAttribute(a, el.getAttribute('data-ar-' + a));
+        }
+      });
+    });
+  }
+
+  function waLink(toEn) {
+    var msg = toEn
+      ? 'Hello, I would like to book an appointment at {BRAND}. Service: ... Preferred day: ...'
+      : 'السلام عليكم، عايز أحجز موعد في {BRAND}. الخدمة: ... واليوم اللي يناسبني: ...';
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
+      a.href = 'https://wa.me/?text=' + encodeURIComponent(msg.split('{BRAND}').join(P.brand));
+    });
+  }
+
+  function apply(l) {
+    lang = l;
+    html.lang = (l === 'en') ? 'en' : 'ar';
+    html.dir = (l === 'en') ? 'ltr' : 'rtl';
+    walkText(l === 'en');
+    swapAttrs(l === 'en');
+    waLink(l === 'en');
+    if (h1) h1.innerHTML = (l === 'en') ? h1en : h1ar;
+    document.title = (l === 'en') ? P.title : titleAr;
+    if (metaDesc) metaDesc.setAttribute('content', (l === 'en') ? P.desc : descAr);
+    if (ogTitle) ogTitle.setAttribute('content', (l === 'en') ? P.title : ogTAr);
+    if (ogDesc) ogDesc.setAttribute('content', (l === 'en') ? P.desc : ogDAr);
+    if (btn) {
+      btn.textContent = (l === 'en') ? 'ع' : 'EN';
+      btn.setAttribute('aria-label', (l === 'en') ? 'التبديل للعربية' : 'Switch to English');
+    }
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+  }
+
+  if (btn) btn.addEventListener('click', function () { apply(lang === 'en' ? 'ar' : 'en'); });
+
+  var saved = 'ar';
+  try { saved = localStorage.getItem(KEY) || 'ar'; } catch (e) {}
+  if (saved === 'en') apply('en');
 })();
 </script>
 </body>
