@@ -276,7 +276,7 @@ html[dir="rtl"] .sheet-b h4{font-family:var(--ar);letter-spacing:0;text-transfor
       <span class="logo-t" data-ar="كريستال للأسنان&lt;small&gt;طب وتجميل الأسنان · العريش&lt;/small&gt;" data-en="Crystal Dental Clinic&lt;small&gt;Dentistry &amp; cosmetics · Arish&lt;/small&gt;">كريستال للأسنان<small>طب وتجميل الأسنان · العريش</small></span>
     </a>
     <div class="hdr-tools">
-      <a class="hdr-tel" href="tel:+20XXXXXXXXXX" data-ar="[رقم العيادة]" data-en="[clinic phone]">[رقم العيادة]</a>
+      <a class="hdr-tel" href="tel:+201554317640" data-ar="0155 431 7640" data-en="+20 155 431 7640">0155 431 7640</a>
       <button class="hdr-book" id="bookTop" data-ar="احجز موعد" data-en="Book a visit">احجز موعد</button>
       <button class="lbtn" id="langBtn" aria-label="Switch to English" data-ar-aria="Switch to English" data-en-aria="التبديل للعربية">EN</button>
     </div>
@@ -373,7 +373,7 @@ html[dir="rtl"] .sheet-b h4{font-family:var(--ar);letter-spacing:0;text-transfor
       <div class="addr">
         <h3 data-ar="العنوان" data-en="Address">العنوان</h3>
         <p data-ar="[العنوان بالتفصيل]، العريش، شمال سيناء" data-en="[full street address], Arish, North Sinai">[العنوان بالتفصيل]، العريش، شمال سيناء</p>
-        <p data-ar="موبايل: [رقم الموبايل] · أرضي: [الرقم الأرضي]" data-en="Mobile: [mobile number] · Landline: [landline]">موبايل: [رقم الموبايل] · أرضي: [الرقم الأرضي]</p>
+        <p><a href="tel:+201554317640" data-ar="موبايل: 0155 431 7640" data-en="Mobile: +20 155 431 7640">موبايل: 0155 431 7640</a> · <span data-ar="أرضي: [الرقم الأرضي]" data-en="Landline: [landline]">أرضي: [الرقم الأرضي]</span></p>
         <a class="btn-p" id="mapBtn" href="#" target="_blank" rel="noopener" data-ar="افتح الخريطة" data-en="Open in Maps">افتح الخريطة
           <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -439,7 +439,7 @@ html[dir="rtl"] .sheet-b h4{font-family:var(--ar);letter-spacing:0;text-transfor
       </div>
       <div>
         <h4 data-ar="تواصل" data-en="Contact">تواصل</h4>
-        <p><a href="tel:+20XXXXXXXXXX">[رقم العيادة]</a></p>
+        <p><a href="tel:+201554317640" data-ar="0155 431 7640" data-en="+20 155 431 7640">0155 431 7640</a></p>
         <p><a href="https://wa.me/?text=" data-wa target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a></p>
       </div>
       <div>
@@ -483,6 +483,9 @@ html[dir="rtl"] .sheet-b h4{font-family:var(--ar);letter-spacing:0;text-transfor
   var BRAND={ar:'عيادة كريستال للأسنان',en:'Crystal Dental Clinic'};
   var CITY={ar:'العريش',en:'Arish'};
   var MAPQ='عيادة كريستال للأسنان العريش';
+  /* WA is the developer's stand-in number (Mohamed Esam, +201554317640), not the clinic's.
+     Swap it for the clinic's real WhatsApp number before the page goes live for them. */
+  var WA='201554317640';
 
   var SVC=[
     {ar:'فحص وتشخيص شامل',en:'Comprehensive exam',p:'[السعر]',pd:'[price]',da:'فحص كامل للفم والأشعة اللازمة، وتشخيص مكتوب بخطة العلاج والخطوة اللي بعدها.',de:'A full mouth examination with any X-rays needed, plus a written diagnosis with the treatment plan.'},
@@ -546,7 +549,7 @@ html[dir="rtl"] .sheet-b h4{font-family:var(--ar);letter-spacing:0;text-transfor
     var msg = LANG==='en'
       ? 'Hello '+BRAND.en+', I would like to book an appointment. Service: ... Preferred day and time: ...'
       : 'السلام عليكم، عايز أحجز موعد في '+BRAND.ar+'. الخدمة: ... واليوم والوقت اللي يناسبني: ...';
-    var href='https://wa.me/?text='+encodeURIComponent(msg);
+    var href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
     document.querySelectorAll('[data-wa]').forEach(function(a){a.href=href;});
   }
   function renderServices(){
@@ -651,6 +654,40 @@ html[dir="rtl"] .sheet-b h4{font-family:var(--ar);letter-spacing:0;text-transfor
     }
     if(state.step===1){ next.style.display='none'; }
   }
+  function showCopy(text){
+    var box=document.getElementById('waCopy');
+    if(!box){
+      box=document.createElement('div');
+      box.id='waCopy';
+      box.style.cssText='margin-top:14px;padding:12px;border:1px dashed #C9C3B6;border-radius:12px;background:#fff';
+      var head=document.createElement('div');
+      head.id='waCopyHead';
+      head.style.cssText='margin-bottom:8px;font-size:13px;color:#3C3F49';
+      box.appendChild(head);
+      var ta=document.createElement('textarea');
+      ta.id='waCopyText';ta.readOnly=true;
+      ta.style.cssText='width:100%;min-height:110px;font:inherit;font-size:12.5px;padding:8px;border-radius:8px;border:1px solid #E2DED4;background:#FBFAF7;color:#14161C';
+      box.appendChild(ta);
+      var btn=document.createElement('button');
+      btn.type='button';btn.id='waCopyBtn';
+      btn.className='btn-g';
+      btn.style.cssText='margin-top:8px;font-size:12.5px;padding:8px 14px';
+      btn.addEventListener('click',function(){
+        var t=document.getElementById('waCopyText');t.select();
+        try{document.execCommand('copy');}catch(e){}
+        if(navigator.clipboard){navigator.clipboard.writeText(t.value).catch(function(){});}
+        btn.textContent=(LANG==='en'?'Copied':'تم النسخ');
+      });
+      box.appendChild(btn);
+      document.getElementById('sheetB').appendChild(box);
+    }
+    document.getElementById('waCopyHead').textContent = LANG==='en'
+      ? 'WhatsApp did not open. Copy these details and send them:'
+      : 'واتساب مفتحش. انسخ التفاصيل دي وابعتها:';
+    document.getElementById('waCopyText').value=text;
+    document.getElementById('waCopyBtn').textContent = LANG==='en'?'Copy details':'انسخ التفاصيل';
+  }
+
   function send(){
     var n=document.getElementById('fName'), ph=document.getElementById('fPhone');
     state.name=n.value.trim(); state.phone=ph.value.trim();
@@ -662,7 +699,11 @@ html[dir="rtl"] .sheet-b h4{font-family:var(--ar);letter-spacing:0;text-transfor
       t('waWhen')+': '+dl+' '+state.slot,
       t('waName')+': '+state.name,
       t('waPhone')+': '+state.phone];
-    window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+    var text=lines.join('\n');
+    var url='https://wa.me/'+WA+'?text='+encodeURIComponent(text);
+    var opened=null;
+    try{opened=window.open(url,'_blank','noopener');}catch(e){opened=null;}
+    if(!opened) showCopy(text);
   }
   document.getElementById('backBtn').addEventListener('click',function(){
     if(state.step>1){state.step--;renderSheet();}
