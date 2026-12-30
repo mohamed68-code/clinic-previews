@@ -406,6 +406,10 @@ html[dir="ltr"] .motion .hero .rule::before{transform-origin:left center}
   .motion .num::before{transform:rotate(45deg) scale(1);opacity:1}
   .btn-p:hover,.btn-g:hover,.day:hover,.hdr-book:hover,.fab:hover,.pick button:hover,.slots button:hover,.sheet-x:hover,.lbtn:hover,.shot:hover{transform:none}
 }
+
+/* header: give the logo lockup breathing room off the screen edge */
+.logo-img{max-width:100%;object-fit:contain}
+@media (max-width:719px){.hdr-in,.tabs-in{padding-inline:26px}}
 </style>
 <script>try{if("IntersectionObserver" in window&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("motion")}catch(e){}</script>
 </head>
