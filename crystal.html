@@ -6,7 +6,7 @@
 <title>عيادة كريستال للأسنان | طب وتجميل الأسنان في العريش</title>
 <meta name="description" content="عيادة كريستال للأسنان في العريش: قائمة الخدمات والأسعار، مواعيد العمل، الموقع، وحجز موعد أونلاين.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#182646">
+<meta name="theme-color" content="#0E0E0E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="عيادة كريستال للأسنان | طب وتجميل الأسنان في العريش">
 <meta property="og:description" content="قائمة الخدمات، المواعيد، والموقع، وحجز موعد أونلاين في خطوتين.">
@@ -19,18 +19,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%F0%9F%A6%B7%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="crystal-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="crystal-touch.png">
 <style>
 :root{
-  --paper:#FBFAF7;
-  --ink:#14161C;
-  --navy:#182646;
-  --navy2:#22345C;
-  --ice:#E8EDF6;
-  --blue:#3C5AE0;
-  --blue-d:#2C43B8;
-  --line:#E2DED4;
-  --muted:#6C6A64;
+  /* palette sampled from the clinic's own logo (see README) */
+  --paper:#FBF7F0;
+  --ink:#17130D;
+  --navy:#1A1510;
+  --navy2:#2C2317;
+  --ice:#F4E9D2;
+  --blue:#96661B;
+  --blue-d:#7E5216;
+  --line:#E6DBC4;
+  --muted:#6E6555;
+  --onyx:#0E0E0E;
+  --gold:#DEAE5C;
+  --gold-l:#FFDC8A;
+  --gold-d:#8A5A22;
+  --cream:#F7EFDF;
+  --hair:rgba(222,174,92,.26);
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;
   --ar:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;
@@ -258,6 +266,81 @@ html[dir="rtl"] .sheet-b h4{font-family:var(--ar);letter-spacing:0;text-transfor
   .hdr-in{height:58px;gap:10px}
   .lbtn{width:33px;height:33px}
 }
+
+/* ============ brand layer: gold-on-onyx from the clinic logo ============ */
+.pv{background:var(--onyx);color:#C7B893;border-bottom:1px solid rgba(222,174,92,.18)}
+.pv b{color:var(--gold-l)}
+.pv button{color:#8E7A55}
+
+.hdr{background:rgba(14,14,14,.95);border-bottom:1px solid var(--hair)}
+.logo{gap:11px}
+.logo-img{height:30px;width:auto;flex:none}
+.logo-sub{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#B09B78;padding-inline-start:11px;border-inline-start:1px solid rgba(222,174,92,.32);white-space:nowrap}
+html[dir="rtl"] .logo-sub{font-family:var(--ar);letter-spacing:0;text-transform:none;font-size:11px;font-weight:500}
+.hdr-tools .lbtn{background:transparent;border-color:rgba(222,174,92,.34);color:#EFE0BF}
+.hdr-tools .lbtn:hover{border-color:var(--gold);color:var(--gold-l)}
+.hdr-tel{background:transparent;border-color:rgba(222,174,92,.34);color:#EFE0BF}
+.hdr-book{background:linear-gradient(180deg,#FFE1A0,#DEAE5C 60%,#CC9842);color:#17130D;font-weight:600;border:1px solid rgba(255,220,138,.45)}
+.tabs{background:var(--onyx);border-top:1px solid rgba(222,174,92,.16)}
+.tabs a{color:#A08D6C}
+.tabs a:hover,.tabs a.on{color:var(--gold-l);border-bottom-color:var(--gold)}
+
+.btn-p{background:linear-gradient(180deg,#FFE1A0,#E3B463 55%,#CB9640);color:#17130D;font-weight:600;border:1px solid rgba(140,90,30,.32);box-shadow:0 12px 26px -16px rgba(138,90,34,.95)}
+.btn-p:hover{background:linear-gradient(180deg,#FFE9B0,#EFC175 55%,#D5A24C)}
+.btn-g{border-color:rgba(150,102,27,.42);color:#8A5F1B}
+.btn-g:hover{border-color:var(--blue);background:rgba(222,174,92,.10)}
+
+.eyebrow{color:var(--blue)}
+.eyebrow i{width:26px;height:2px;background:linear-gradient(90deg,var(--gold),rgba(222,174,92,0))}
+html[dir="rtl"] .eyebrow i{background:linear-gradient(270deg,var(--gold),rgba(222,174,92,0))}
+.hero h1 em{background:linear-gradient(100deg,#7E4E16,#A9752A 35%,#C08C36 70%,#8A5A22);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+/* crystal motif: hairline + faceted diamond */
+.rule{height:auto;background:none;margin:20px 0;display:flex;align-items:center;gap:11px}
+.rule::before{content:"";height:1px;flex:1 1 auto;background:linear-gradient(90deg,rgba(222,174,92,.85),rgba(222,174,92,0))}
+html[dir="ltr"] .rule::before{background:linear-gradient(270deg,rgba(222,174,92,.85),rgba(222,174,92,0))}
+.rule::after{content:"";width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold);flex:none}
+.num{color:var(--blue);display:inline-flex;align-items:center;gap:8px}
+.num::before{content:"";width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold);display:block;flex:none}
+.sec.alt{background:#F7F1E4;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.avail{border-color:var(--line);background:#fff}
+.day.sel{background:linear-gradient(180deg,#2C2317,#1A1510);border-color:#1A1510}
+.openpill{color:#8A5F1B}
+.openpill u{background:#C9A24A;box-shadow:0 0 0 3px rgba(201,162,74,.18)}
+
+.portrait{background:radial-gradient(130% 120% at 78% 0%,#241C12 0%,#141210 45%,#0E0E0E 100%);border:1px solid rgba(222,174,92,.28);place-items:end start;isolation:isolate}
+.portrait::before{background-image:repeating-linear-gradient(135deg,rgba(222,174,92,.10) 0 1px,transparent 1px 13px)}
+.portrait::after{background:radial-gradient(circle,rgba(222,174,92,.18),transparent 70%)}
+.portrait .emblem{position:absolute;left:-4%;bottom:2%;width:56%;max-width:215px;height:auto;opacity:.45;z-index:0;pointer-events:none}
+.portrait figcaption{position:relative;z-index:1;color:#EFE0BF;background:rgba(14,14,14,.62);border:1px solid rgba(222,174,92,.3)}
+
+.prow .pp{border-color:#DCCFB4;color:#7A6A4E;white-space:nowrap;flex:none}
+.prow .pm{color:var(--blue)}
+.pbody a{color:var(--blue)}
+.incl i{background:var(--ice);color:var(--gold-d)}
+.hrs tr.today td{background:#fff;color:#8A5F1B}
+.hrs tr.today td:first-child::before{background:var(--gold)}
+.band{background:linear-gradient(120deg,#F7EFE0,#EFE2C9)}
+.band-grid{background-image:linear-gradient(rgba(138,90,34,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(138,90,34,.12) 1px,transparent 1px)}
+.shot div{background:linear-gradient(140deg,#F3E9D4,#E7D8BA);color:#9A8A6A}
+.qa summary::after{color:var(--blue)}
+
+.ft{background:var(--onyx);border-top:1px solid var(--hair);color:#CBB996}
+.ft-logo{height:58px;width:auto;margin:0 0 14px;margin-inline-end:auto}
+.ft h4{color:#9C8A69}
+.ft a,.ft p{color:#E9DFC9}
+.ft a:hover{color:var(--gold-l)}
+.ft-note{border-top-color:rgba(222,174,92,.2);color:#9C8A69}
+
+.fab{background:linear-gradient(180deg,#FFE1A0,#DEAE5C 60%,#CC9842);color:#17130D;box-shadow:0 14px 30px -14px rgba(138,90,34,.9)}
+.steps i.on{background:var(--gold)}
+.pick button.sel{border-color:var(--blue);background:#F7EFE0}
+.slots button.sel{background:#1A1510;color:var(--gold-l);border-color:#1A1510}
+.fld input:focus,.fld select:focus{outline-color:var(--blue)}
+.sheet-h{background:#fff}
+@media (max-width:429px){.logo-sub{display:none}.logo-img{height:27px}}
+@media (min-width:960px){.logo-img{height:34px}}
 </style>
 </head>
 <body>
@@ -272,8 +355,8 @@ html[dir="rtl"] .sheet-b h4{font-family:var(--ar);letter-spacing:0;text-transfor
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href="#top">
-      <span class="logo-m">C</span>
-      <span class="logo-t" data-ar="كريستال للأسنان&lt;small&gt;طب وتجميل الأسنان · العريش&lt;/small&gt;" data-en="Crystal Dental Clinic&lt;small&gt;Dentistry &amp; cosmetics · Arish&lt;/small&gt;">كريستال للأسنان<small>طب وتجميل الأسنان · العريش</small></span>
+      <img class="logo-img" src="crystal-logo-word.png" alt="عيادة كريستال لطب وتجميل الأسنان" width="110" height="30">
+      <span class="logo-sub" data-ar="العريش · شمال سيناء" data-en="Arish · North Sinai">العريش · شمال سيناء</span>
     </a>
     <div class="hdr-tools">
       <a class="hdr-tel" href="tel:+201554317640" data-ar="0155 431 7640" data-en="+20 155 431 7640">0155 431 7640</a>
@@ -317,6 +400,7 @@ html[dir="rtl"] .sheet-b h4{font-family:var(--ar);letter-spacing:0;text-transfor
       </div>
     </div>
     <figure class="portrait">
+      <img class="emblem" src="crystal-emblem.png" alt="" aria-hidden="true">
       <figcaption data-ar="[صورة واجهة العيادة من الداخل]" data-en="[photo of the clinic interior]">[صورة واجهة العيادة من الداخل]</figcaption>
     </figure>
   </div>
@@ -434,7 +518,7 @@ html[dir="rtl"] .sheet-b h4{font-family:var(--ar);letter-spacing:0;text-transfor
   <div class="wrap">
     <div class="ft-grid">
       <div>
-        <h4 data-ar="كريستال للأسنان" data-en="Crystal Dental Clinic">كريستال للأسنان</h4>
+        <img class="ft-logo" src="crystal-logo-footer.png" alt="عيادة كريستال لطب وتجميل الأسنان">
         <p data-ar="طب وتجميل الأسنان · العريش، شمال سيناء" data-en="Dentistry and cosmetics · Arish, North Sinai">طب وتجميل الأسنان · العريش، شمال سيناء</p>
       </div>
       <div>
