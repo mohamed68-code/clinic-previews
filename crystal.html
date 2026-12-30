@@ -342,7 +342,72 @@ html[dir="ltr"] .rule::before{background:linear-gradient(270deg,rgba(222,174,92,
 .sheet-h{background:#fff}
 @media (max-width:429px){.logo-sub{display:none}.logo-img{height:44px}.hdr-in{height:72px}}
 @media (min-width:960px){.logo-img{height:50px}.hdr-in{height:82px}}
+
+/* ============ motion layer: hand-written, no library ============ */
+:root{--hdr-h:120px}
+section[id]{scroll-margin-top:calc(var(--hdr-h) + 14px)}
+
+/* hover + focus feedback */
+.btn-p,.btn-g,.day,.prow>button,.prow .pm,.shot,.shot div,.addr,.lbtn,.hdr-book,.pick button,.slots button,.sheet-x,.fab,.tabs a{transition:transform .22s cubic-bezier(.22,.8,.28,1),background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease}
+.btn-p:hover,.btn-g:hover,.day:hover,.hdr-book:hover,.fab:hover,.pick button:hover,.slots button:hover,.sheet-x:hover{transform:translateY(-1px)}
+.btn-p:active,.btn-g:active,.day:active,.pick button:active,.slots button:active{transform:translateY(0)}
+.btn-p:hover{box-shadow:0 16px 30px -18px rgba(138,90,34,1)}
+.btn-g:hover{background:rgba(222,174,92,.14)}
+.lbtn:hover{transform:rotate(-8deg)}
+.prow>button:hover .pn{color:var(--blue)}
+.prow>button:hover .pm{color:var(--gold-d)}
+.prow>button:hover{background:rgba(222,174,92,.07)}
+.prow>button:active{background:rgba(222,174,92,.12)}
+.shot:hover{transform:translateY(-3px);border-color:rgba(222,174,92,.6);box-shadow:0 18px 34px -26px rgba(26,21,16,.9)}
+.shot:hover div{background:linear-gradient(140deg,#FBF3E2,#EFDFC0)}
+.addr:hover{box-shadow:0 20px 40px -30px rgba(26,21,16,.55)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.day:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* hero entrance */
+@keyframes mRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mDiamond{from{opacity:0;transform:rotate(45deg) scale(.35)}to{opacity:1;transform:rotate(45deg) scale(1)}}
+@keyframes mDrift{from{transform:translateY(-7px) rotate(-2.5deg)}to{transform:translateY(7px) rotate(2.5deg)}}
+.motion .hero .eyebrow{animation:mRise .5s .02s both}
+.motion .hero h1{animation:mRise .55s .1s both}
+.motion .hero .rule{animation:mRise .5s .17s both}
+.motion .hero .rule::before{animation:mLine .8s .26s both;transform-origin:right center}
+.motion .hero .rule::after{animation:mDiamond .6s .42s both}
+html[dir="ltr"] .motion .hero .rule::before{transform-origin:left center}
+.motion .hero .lede{animation:mRise .5s .24s both}
+.motion .hero .hero-links{animation:mRise .5s .32s both}
+.motion .hero .avail{animation:mRise .5s .4s both}
+.motion .hero .portrait{animation:mRise .6s .2s both}
+
+/* diamond drifting gently in the hero card */
+.motion .portrait .emblem{animation:mDrift 10s ease-in-out infinite alternate}
+
+/* scroll reveals (once, never replaying) */
+.motion .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .65s cubic-bezier(.22,.8,.28,1);transition-delay:var(--d,0ms)}
+.motion .rv.in{opacity:1;transform:none}
+
+/* gold hairlines + section diamonds draw in */
+.motion .num::before{transition:transform .55s cubic-bezier(.22,.8,.28,1) .15s,opacity .4s ease .15s;transform:rotate(45deg) scale(.2);opacity:0}
+.motion .sec-h.in .num::before{transform:rotate(45deg) scale(1);opacity:1}
+
+/* booking drawer: real open/close transition instead of a snap */
+.drawer{display:block;visibility:hidden;pointer-events:none;overflow:hidden;transition:visibility 0s linear .34s}
+.drawer.on{visibility:visible;pointer-events:auto;transition-delay:0s}
+.drawer-bg{opacity:0;transition:opacity .28s ease}
+.drawer.on .drawer-bg{opacity:1}
+.sheet{transition:transform .34s cubic-bezier(.22,.8,.28,1)}
+.drawer.on .sheet{transition-delay:.02s}
+
+/* reduced motion: all of it off */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .motion .rv,.motion .rv.in{opacity:1;transform:none}
+  .motion .num::before{transform:rotate(45deg) scale(1);opacity:1}
+  .btn-p:hover,.btn-g:hover,.day:hover,.hdr-book:hover,.fab:hover,.pick button:hover,.slots button:hover,.sheet-x:hover,.lbtn:hover,.shot:hover{transform:none}
+}
 </style>
+<script>try{if("IntersectionObserver" in window&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("motion")}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-ar="تجاوز إلى المحتوى" data-en="Skip to content">تجاوز إلى المحتوى</a>
@@ -813,6 +878,85 @@ html[dir="ltr"] .rule::before{background:linear-gradient(270deg,rgba(222,174,92,
   try{var s=localStorage.getItem(KEY); if(s==='en') LANG='en';}catch(e){}
   apply();
   if(LANG==='en'){ /* nothing else */ }
+})();
+</script>
+
+<script>
+/* motion: IntersectionObserver + Web Animations API, no library */
+(function(){
+  var d=document.documentElement;
+  try{
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce) return;
+    /* header offset for the anchor nav */
+    var hdr=document.querySelector('.hdr');
+    function setHdr(){ if(hdr) d.style.setProperty('--hdr-h',Math.round(hdr.getBoundingClientRect().height)+'px'); }
+    setHdr(); window.addEventListener('resize',setHdr,{passive:true});
+    if(document.readyState!=='complete') window.addEventListener('load',setHdr,{passive:true});
+
+    if(!('IntersectionObserver' in window)) return;
+
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var el=en.target;
+        el.classList.add('in');
+        if(el.hasAttribute('data-count')) countUp(el);
+        io.unobserve(el);
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+
+    function add(el,delay){
+      if(!el||el.getAttribute('data-rv')) return;
+      el.setAttribute('data-rv','1');
+      el.classList.add('rv');
+      if(delay) el.style.setProperty('--d',delay+'ms');
+      io.observe(el);
+    }
+    function addAll(sel,stagger,cap){
+      var n=0;
+      document.querySelectorAll(sel).forEach(function(el){
+        add(el,Math.min(n*stagger,cap||400)); n++;
+      });
+    }
+
+    addAll('.sec .sec-h',0);
+    addAll('#services .prow',45,260);
+    addAll('#services .incl',0);
+    addAll('#hours .hrs',0);
+    addAll('#hours .hint',0);
+    addAll('#visit .band',0);
+    addAll('#gallery .strip',0);
+    addAll('#faq details',60,240);
+    addAll('#book .hero-links',0);
+    addAll('.ft-grid',0);
+
+    /* numbers that count up when they scroll into view */
+    function countUp(el){
+      var raw=(el.textContent||'').trim(), m=raw.match(/^(\d{1,4})$/);
+      if(!m) return;
+      var target=parseInt(m[1],10), pad=m[1].length;
+      if(!target) return;
+      var t0=null, dur=520;
+      function step(now){
+        if(t0===null) t0=now;
+        var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
+        el.textContent=String(Math.round(target*e)).padStart(pad,'0');
+        if(p<1) requestAnimationFrame(step); else el.textContent=m[1];
+      }
+      el.textContent=String(0).padStart(pad,'0');
+      requestAnimationFrame(step);
+    }
+    document.querySelectorAll('.sec-h .num').forEach(function(el){
+      el.setAttribute('data-count','1');
+      io.observe(el);
+    });
+
+    /* safety net: if anything above threw, show everything */
+    window.addEventListener('error',function(){ d.classList.remove('motion'); },{once:true});
+  }catch(e){
+    d.classList.remove('motion');
+  }
 })();
 </script>
 </body>
